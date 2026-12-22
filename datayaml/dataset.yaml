@@ -1,0 +1,15 @@
+path: /kaggle/input/datasets/banuprasadb/visdrone-dataset/VisDrone_Dataset
+train: VisDrone2019-DET-train/images
+val: VisDrone2019-DET-val/images
+test: VisDrone2019-DET-test-dev/images
+names:
+- pedestrian
+- people
+- bicycle
+- car
+- van
+- truck
+- tricycle
+- awning-tricycle
+- bus
+- motor
