@@ -1,5 +1,7 @@
 # Notebook chính
 
+Tải ảnh và nhãn từ [gói dataset trên Google Drive](https://drive.google.com/file/d/1YludPrqTIoAGo3NEG6kI5FI1_F6VmtWy/view?usp=sharing). Xem [cấu trúc giải nén](../dataset/README.md) khi chạy local; các notebook Kaggle cần thêm dataset vào phiên chạy và chỉnh đường dẫn tương ứng.
+
 | File | Nội dung |
 |---|---|
 | `eda_data.ipynb` | Khảo sát ảnh/nhãn, lớp, kích thước và mật độ |
