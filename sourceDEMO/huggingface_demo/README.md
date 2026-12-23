@@ -24,6 +24,6 @@ Space đích: https://huggingface.co/spaces/LinhHuynh263/dronevision-demo
 
 app.py import spaces trước PyTorch/model, nạp model trên CUDA và chỉ forward trong hàm được cấp GPU. Các tác vụ được xếp hàng, concurrency 1. Các file tạm đi vào thư mục công việc theo cấu hình runtime, không lưu vào repo.
 
-SAHI + FI dùng tile 512, baseline overlap 15%, SOEP overlap 20%, NMS IoU 0,4. Để cập nhật, dùng các công cụ sync/package ở repo nghiên cứu; sync ghi đè UI/inputs nên chỉ chạy khi chủ động đồng bộ. Không cần mang thư mục tools lên Space.
+SAHI + FI dùng tile 512, baseline overlap 15%, SOEP overlap 20%, NMS IoU 0,4. Gói inputs A chứa toàn bộ tài nguyên ứng dụng. Công cụ `package_huggingface_release.py` trong repo nghiên cứu đóng gói mã và inputs hiện tại, không cần demo local hoặc thư mục kết quả nghiên cứu bên ngoài. Không cần mang thư mục tools lên Space.
 
 Kiểm thử ZeroGPU/hàng đợi phải thực hiện trên môi trường phù hợp sau build. Các smoke test trong tests dùng server/Space đang hoạt động và mẫu thử đã chuẩn bị, không tự chạy từ một bản clone thiếu inputs.

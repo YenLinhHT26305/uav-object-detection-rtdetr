@@ -1,6 +1,6 @@
 # DroneVision — Phát hiện đối tượng trong ảnh UAV
 
-Nghiên cứu cải thiện khả năng phát hiện vật thể nhỏ trên **VisDrone2019-DET** bằng **RT-DETR-L V1 + SOEPFusion**, kết hợp **SAHI**, suy luận toàn ảnh (**FI**) và lựa chọn tham số bằng **Optuna**. Dự án gồm notebook thực nghiệm, ứng dụng ảnh/video và giao diện tương tác giải thích kiến trúc.
+Nghiên cứu cải thiện khả năng phát hiện vật thể nhỏ trên **VisDrone2019-DET** bằng **RT-DETR-L V1 + SOEPFusion**, kết hợp **SAHI**, suy luận toàn ảnh (**FI**) và lựa chọn tham số bằng **Optuna**. Dự án gồm notebook thực nghiệm và ứng dụng phát hiện ảnh/video triển khai trên Hugging Face Spaces.
 
 **[Mở demo trên Hugging Face](https://huggingface.co/spaces/LinhHuynh263/dronevision-demo)** · [Báo cáo PDF](<docs/Tiểu luận chuyên ngành.pdf>) · [Báo cáo Word](<docs/Tiểu luận chuyên ngành.docx>) · [Notebook](notebook/README.md)
 
@@ -61,8 +61,7 @@ Tham số SAHI được chọn riêng cho mỗi checkpoint: tile **512**, overla
 | Thành phần | Chức năng |
 |---|---|
 | [Demo Hugging Face Spaces](https://huggingface.co/spaces/LinhHuynh263/dronevision-demo) | Phát hiện ảnh/video, chọn phương pháp, đối chiếu nhãn và tải kết quả |
-| [Demo local](sourceDEMO/local_demo/README.md) | Chạy ảnh/video trên máy cá nhân, cổng 7861 |
-| [Explorer kiến trúc](sourceDEMO/baseline_explorer/README.md) | Minh họa tương tác baseline, SOEP, SAHI và Optuna, chạy CPU tại cổng 7862 |
+| [Mã ứng dụng Hugging Face](sourceDEMO/huggingface_demo/README.md) | Giao diện và runtime Gradio/ZeroGPU, hỗ trợ bốn phương pháp |
 
 ## Dữ liệu và tài nguyên
 
@@ -70,20 +69,15 @@ Giữ nguyên phân chia **VisDrone2019-DET**: **6.471 train / 548 validation / 
 
 **[Tải dataset](https://drive.google.com/file/d/1YludPrqTIoAGo3NEG6kI5FI1_F6VmtWy/view?usp=sharing)** · **[Tải inputs và checkpoint ứng dụng](https://drive.google.com/file/d/1alV-P4EIfeII9Yn2PBA1ADmxzo-DNh7L/view?usp=sharing)** · [Hướng dẫn tài nguyên](outputs/README.md)
 
-Dataset và trọng số được tải riêng. Repo chứa mã nguồn, cấu hình, notebook không nhúng output, kết quả tổng hợp và báo cáo final. Gói inputs đã gồm hai checkpoint ứng dụng; các gói kết quả nghiên cứu bổ sung chưa có đầy đủ link tải, xem trạng thái trong trang tài nguyên.
+Dataset và trọng số được tải riêng. Repo chứa mã nguồn, cấu hình, notebook không nhúng output, kết quả tổng hợp và báo cáo final. **Ứng dụng chỉ cần gói inputs A**, đã gồm hai checkpoint, cấu hình và ảnh mẫu; dataset D dành cho nghiên cứu, không cần để chạy Space.
 
-## Chạy trên máy cá nhân
+## Triển khai Hugging Face
 
-Python **3.12**; có thể dùng CPU cho demo. Sau khi tải đúng các gói cần thiết theo [hướng dẫn tài nguyên](outputs/README.md):
+1. Tải gói inputs A và giải nén vào `sourceDEMO/huggingface_demo/`.
+2. Đưa **nội dung** thư mục `sourceDEMO/huggingface_demo/` vào root của Space Gradio dùng ZeroGPU.
+3. Giữ `inputs/` cùng cấp `app.py`, sử dụng `requirements.txt`, `packages.txt` và cấu hình Space trong README của ứng dụng.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe sourceDEMO/local_demo/server.py
-```
-
-Mở **http://127.0.0.1:7861**. [Hướng dẫn đầy đủ: kiểm tra tài nguyên, Explorer và triển khai Space](sourceDEMO/README.md).
+[Hướng dẫn triển khai và kiểm tra inputs](sourceDEMO/README.md). Bản demo local và Explorer không nằm trong phần mã phát hành của repo.
 
 ## Cấu trúc repository
 
@@ -94,7 +88,7 @@ DroneVision/
 ├── configs/         Cấu hình VisDrone và SAHI đã chọn
 ├── notebook/        EDA, train, ablation và SAHI/Optuna
 ├── outputs/         Kết quả tổng hợp, hình README và tài nguyên tải riêng
-├── sourceDEMO/      Local demo, Explorer, bản Hugging Face và công cụ
+├── sourceDEMO/      Ứng dụng Hugging Face và công cụ kiểm tra/đóng gói
 ├── requirements.txt
 └── README.md
 ```
