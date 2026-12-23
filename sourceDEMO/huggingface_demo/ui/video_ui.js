@@ -5,7 +5,7 @@
   const oldUploadChange = $('videoUpload').onchange;
   const oldClear = $('clear').onclick;
   function ready() {
-    
+
     if ($('source').value !== 'video') return;
     window.currentVideoResults=[];
     const file = $('videoUpload').files[0];
@@ -60,7 +60,7 @@
       if(window.videoStatsElement)panel.append(window.videoStatsElement(r));
       $('outputs').append(panel);
     });
-    
+
   }
   function showVideoError(message){
     $('status').textContent='Không thể xử lý video';$('inputStatus').textContent=message;
@@ -70,7 +70,7 @@
     $('outputs').replaceChildren(box);
   }
   async function runVideo() {
-    
+
     const file = $('videoUpload').files[0];
     if (!file) {showVideoError('Hãy tải video lên trước khi chạy.');return;}
     if (activeJob) {$('status').textContent='Video đang được xử lý. Hãy đợi hoặc bấm Dừng xử lý.';return;}

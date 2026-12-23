@@ -50,7 +50,7 @@ class SOEPFusion(nn.Module):
        out = P3_proj(P3) + gamma * Fuse([P3_proj(P3), Enhance(Down(P2))]);  gamma khởi tạo 0 => bước đầu y hệt baseline."""
     def __init__(self, p3_proj, c_p2=128, c_out=256, use_spd=True, use_coordatt=True, use_hf=True):
         super().__init__()
-        self.p3_proj = p3_proj                                    
+        self.p3_proj = p3_proj
         self.p2_down = SPDConv(c_p2, c_out) if use_spd else Conv(c_p2, c_out, 3, 2)
         self.hf = HighFreqDetailBranch(c_out) if use_hf else nn.Identity()
         self.att = CoordAtt(c_out, c_out) if use_coordatt else nn.Identity()
