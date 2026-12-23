@@ -24,6 +24,7 @@ def main():
         'AWS access key': re.compile(r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b'),
     }
     expected_dirs = {'docs', 'dataset', 'configs', 'notebook', 'outputs', 'sourceDEMO'}
+    output_docs = {'outputs/README.md', 'outputs/experiment_summary.json', 'outputs/readme/demo.jpg', 'outputs/readme/architecture.png'}
     published_dirs = {name.split('/')[0] for name in names if '/' in name}
     if published_dirs != expected_dirs:
         errors.append('Unexpected publication directories: ' + repr(sorted(published_dirs ^ expected_dirs)))
@@ -35,7 +36,7 @@ def main():
         parts = Path(name).parts
         if name.startswith('docs/') and name not in {'docs/Tiểu luận chuyên ngành.docx', 'docs/Tiểu luận chuyên ngành.pdf'}:
             errors.append('Only the final Word/PDF belong in docs: ' + name)
-        if any(p in forbidden for p in parts) or name.startswith(('sourceDEMO/huggingface_demo/inputs/', 'REPORT/', 'local_demo/', 'notebooks/')) or (name.startswith('dataset/') and name!='dataset/README.md') or (name.startswith('outputs/') and name not in {'outputs/README.md','outputs/experiment_summary.json'}):
+        if any(p in forbidden for p in parts) or name.startswith(('sourceDEMO/huggingface_demo/inputs/', 'REPORT/', 'local_demo/', 'notebooks/')) or (name.startswith('dataset/') and name!='dataset/README.md') or (name.startswith('outputs/') and name not in output_docs):
             errors.append('Local-only content included: ' + name)
         size = path.stat().st_size
         total += size
@@ -73,7 +74,8 @@ def main():
                     target = unquote(href.split('#')[0])
                     if target and not (path.parent / target).exists():
                         errors.append('Broken local Markdown link: ' + name + ' -> ' + target)
-    placeholders = re.findall(r'CHUA_DIEN_LINK_[A-Z_]+', (ROOT / 'README.md').read_text(encoding='utf-8'))
+    resource_text = '\n'.join((ROOT / path).read_text(encoding='utf-8') for path in ['README.md', 'outputs/README.md'])
+    placeholders = re.findall(r'CHUA_DIEN_LINK_[A-Z_]+', resource_text)
     if placeholders:
         warnings.append(f'{len(set(placeholders))} Google Drive link slots have not been filled.')
     print(f'Git publication candidate: {len(names)} files, {total / 1024**2:.2f} MiB, {notebooks} notebooks.')

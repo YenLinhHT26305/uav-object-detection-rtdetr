@@ -4,6 +4,10 @@
 /outputs/*
 !/outputs/README.md
 !/outputs/experiment_summary.json
+!/outputs/readme/
+/outputs/readme/*
+!/outputs/readme/demo.jpg
+!/outputs/readme/architecture.png
 /REPORT/
 /sourceDEMO/huggingface_demo/inputs/
 /local_demo/
