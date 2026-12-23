@@ -1,0 +1,14 @@
+# Notebook chính
+
+| File | Nội dung |
+|---|---|
+| `eda_data.ipynb` | Khảo sát ảnh/nhãn, lớp, kích thước và mật độ |
+| `rt_detr_l_baseline.ipynb` | Train và đánh giá RT-DETR-L V1 baseline |
+| `a1-soep-10classe.ipynb` | Train và đánh giá RT-DETR-L kết hợp SOEP |
+| `ablation-10.ipynb` | Thí nghiệm các thành phần SOEP và biến thể |
+| `rt_detr_l_baseline_sahi_optuna.ipynb` | Chọn SAHI + FI cho checkpoint baseline |
+| `rt_detr_l_soep_a1_sahi_optuna.ipynb` | Chọn SAHI + FI cho checkpoint SOEP |
+
+Luồng: EDA → baseline/SOEP → ablation → Optuna và đánh giá cuối. Chỉnh đường dẫn Kaggle/local trong cấu hình theo môi trường chạy. Notebook Git không chứa output nhúng, giữ nguyên logic và tham số sau khi làm gọn chú thích.
+
+Các notebook xuất hình riêng là công cụ hỗ trợ local trong `.local/notebook_tools/`; bản có output nằm trong `.local/notebooks_with_outputs/`. Có thể chia sẻ chúng bằng gói G trên Drive nếu cần, không đưa vào phần notebook chính.

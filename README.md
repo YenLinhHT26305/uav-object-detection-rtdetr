@@ -1,216 +1,119 @@
-# DroneVision - Object Detection Model Comparison on Drone Images
+# DroneVision — Phát hiện đối tượng trong ảnh UAV
 
-## 1. Tổng quan
+Đồ án sử dụng **RT-DETR-L V1** trên **VisDrone2019-DET, 10 lớp**, cải tiến đặc trưng bằng **SOEPFusion**, kết hợp **SAHI + suy luận toàn ảnh (FI)** và chọn tham số bằng **Optuna**.
 
-Bài toán **Object Detection trên hình ảnh drone** sử dụng dataset [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset).
+- [Ứng dụng Hugging Face](https://huggingface.co/spaces/LinhHuynh263/dronevision-demo)
+- [Báo cáo Word](<docs/Tiểu luận chuyên ngành.docx>) và [PDF](<docs/Tiểu luận chuyên ngành.pdf>)
+- [Notebook nghiên cứu](notebook/README.md)
+- [Mã ứng dụng](sourceDEMO/README.md)
+- [Kết quả tổng hợp](outputs/experiment_summary.json)
 
-So sánh **4 mô hình**:
-| Model | Type | Description |
-|-------|------|-------------|
-| YOLOv8m | CNN | Baseline YOLO detector |
-| YOLOv11m | CNN | Latest YOLO architecture |
-| RT-DETR-l | Transformer | RT-DETR Large baseline |
-| RT-DETR+ | Transformer | Improved RT-DETR |
+## Cấu trúc
 
----
-
-## 2. Cấu trúc thư mục
-
-```
+```text
 DroneVision/
-├── dataset/
-│   ├── VisDrone2019-DET-train/
-│   │   ├── images/              # 6,471 ảnh
-│   │   └── annotations/         # 6,471 file label (.txt)
-│   ├── VisDrone2019-DET-val/
-│   │   ├── images/              # 548 ảnh
-│   │   └── annotations/
-│   └── VisDrone2019-DET-test-dev/
-│       ├── images/              # 1,610 ảnh
-│       └── annotations/
+├── docs/
+│   ├── Tiểu luận chuyên ngành.docx
+│   └── Tiểu luận chuyên ngành.pdf
+├── dataset/                    Dữ liệu tải riêng, không push
 ├── configs/
-│   └── visdrone.yaml            # Dataset config cho Ultralytics
-├── src/
-│   ├── __init__.py
-│   ├── config.py                 # Cấu hình project
-│   ├── inference.py              # Inference engine
-│   ├── visualize.py              # Visualization utilities
-│   ├── dataset_utils.py          # Đọc VisDrone annotations
-│   └── metrics.py                # mAP, FPS metrics
-├── scripts/
-│   ├── run_demo.py               # Demo 1 ảnh, 4 models
-│   ├── run_inference_all.py      # Inference toàn bộ val set
-│   ├── compare_models.py         # So sánh metrics
-│   ├── evaluate_test_dev.py      # Đánh giá trên test-dev set
-│   └── fine_tune.py              # Fine-tune models trên VisDrone
-├── outputs/
-│   ├── images/                   # Kết quả visualize
-│   ├── reports/                  # Bảng so sánh
-│   ├── predictions/              # Saved predictions (.npz)
-│   └── finetuned/                # Fine-tuned model weights
-├── eda_data.ipynb
+│   ├── visdrone.yaml
+│   ├── sahi_baseline.json
+│   └── sahi_soep.json
+├── notebook/
+│   ├── eda_data.ipynb
+│   └── ...                    Train, ablation và SAHI/Optuna
+├── outputs/                    Artifacts tải riêng và bản tổng hợp nhẹ
+├── sourceDEMO/
+│   ├── local_demo/
+│   ├── baseline_explorer/
+│   ├── huggingface_demo/
+│   └── tools/
 ├── requirements.txt
 └── README.md
 ```
 
----
+`REPORT/` không push. Docs chỉ chứa hai file báo cáo final. Các bản nháp, kịch bản, HTML ôn tập và công cụ xuất hình riêng không nằm trong phần xuất bản chính. Dữ liệu, model, môi trường, cache, video và output đầy đủ được Git bỏ qua.
 
-## 3. Installation
+## Phương pháp
 
-```bash
-# Tạo virtual environment
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Linux/Mac
+So sánh bốn cách: baseline toàn ảnh, baseline + SAHI + FI, SOEP toàn ảnh và SOEP + SAHI + FI. SOEP thay phép chiếu P3 ở Layer 19, nhận thêm P2, dùng HF/CoordAtt và cộng dư qua gamma học được. A1 hiện tại tắt SPDConv, NWD, Mosaic và MixUp; vẫn giữ ba đầu ra encoder và decoder của baseline.
 
-# Cài dependencies
-pip install -r requirements.txt
+SAHI chốt riêng theo checkpoint: tile 512, overlap baseline 0,15 / SOEP 0,20, NMS theo lớp IoU 0,40, có FI. Chọn tham số trên validation, chốt trước test-dev. Độ chính xác test-dev và benchmark có điều kiện phần cứng riêng, không đồng nhất với thời gian chờ CPU/ZeroGPU.
+
+## Tải tài nguyên riêng — chỗ điền link Google Drive
+
+Thay toàn bộ `CHUA_DIEN_LINK_...` bằng link chia sẻ. Clone repo chưa đủ chạy suy luận. Gói H là tùy chọn; có thể ghi rõ không phát hành.
+
+| Gói | Nội dung | Vị trí giải nén trong repo | Link Drive |
+|---|---|---|---|
+| A | Hai checkpoint, metadata/config, ảnh mẫu, nhãn và prediction của ứng dụng; không cần inputs/human cũ | `sourceDEMO/huggingface_demo/inputs/` | **CHUA_DIEN_LINK_A_INPUTS** |
+| B | Hai study SAHI + FI đầy đủ: selected config, trials, validation, predictions, metrics, per_class, benchmark | Hai thư mục study bên dưới trong outputs | **CHUA_DIEN_LINK_B_SAHI_RESULTS** |
+| C | Kết quả train/ablation và trọng số gốc | `outputs/rt_detr_l/`, `rt_detr_soep/`, `ablation_1_classes/`, `ablation_10_classes/` | **CHUA_DIEN_LINK_C_TRAIN_ABLATION** |
+| D | Dataset ảnh + nhãn YOLO, hoặc nguồn tải và hướng dẫn chuẩn bị nhãn | `dataset/visdrone/` | **CHUA_DIEN_LINK_D_DATASET** |
+| E | 10 ảnh Roboflow, nhãn tự động và metadata cho bản local | `outputs/roboflow_independent_10/` | **CHUA_DIEN_LINK_E_ROBOFLOW** |
+| F | Hình báo cáo, video, kịch bản, tài liệu bảo vệ đã chọn; không cần gửi lại báo cáo final có trong docs | Thư mục đọc riêng, ví dụ REPORT | **CHUA_DIEN_LINK_F_SUPPORT_MATERIALS** |
+| G | Notebook có output và notebook hỗ trợ xuất hình nếu cần | Thư mục riêng để đọc, không ghi đè notebook Git | **CHUA_DIEN_LINK_G_EXECUTED_NOTEBOOKS** |
+| H | EDA, gridsearch và artifacts còn lại | Giữ cấu trúc outputs | **CHUA_DIEN_LINK_H_OTHER_OUTPUTS** |
+
+Hai study của gói B:
+
+```text
+outputs/rt_detr_sahi_optuna/results/baseline_sahi_full_optuna/full/
+outputs/rtdetr_soep_sahi_optuna/results/soep_a1_sahi_full_optuna/full/
 ```
 
----
+Local demo còn đọc checkpoint gốc trong gói C:
 
-## 4. Sử dụng
-
-### 4.1 Demo nhanh (1 ảnh, 4 models)
-
-```bash
-python scripts/run_demo.py
+```text
+outputs/rt_detr_l/results/runs/rtdetr-l-baseline-no-mosaic/weights/best.pt
+outputs/rt_detr_soep/results/runs/rtdetr-l-proposed-A1-SOEP-noSPD-noNWD-noMosaic/weights/best.pt
 ```
 
-Options:
-```bash
-python scripts/run_demo.py --image 0000001_03999_d_0000007.jpg  # Chỉ定 ảnh
-python scripts/run_demo.py --conf 0.3                            # Confidence threshold
-python scripts/run_demo.py --device cuda:0                       # GPU
-python scripts/run_demo.py --models YOLOv8m YOLOv11m             # Chọn models
+Giữ đúng cấu trúc giải nén và checkpoint khớp hash trong selected_sahi.json. Không thay bằng study tile-only, checkpoint human 1 lớp hoặc biến thể ablation. Không nén token, virtualenv, cache hoặc .git vào gói chia sẻ.
+
+## Cài đặt và chạy CPU local
+
+Python 3.12. Tạo môi trường mới nếu chưa có:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Kết quả: `outputs/images/demo/`
-- `{model_name}_{image}.jpg` - Kết quả từng model
-- `comparison_{image}.jpg` - Grid so sánh 4 models
+Trên máy hiện tại có thể tiếp tục dùng `local_demo/.venv/Scripts/python.exe` cũ; không cần cài lại. Hai launcher start.bat tự tìm môi trường root hoặc môi trường cũ.
 
-### 4.2 Inference toàn bộ validation set
+Explorer CPU với ảnh mẫu cần **A + B**:
 
-```bash
-python scripts/run_inference_all.py
+```powershell
+python sourceDEMO/tools/check_external_assets.py --profile explorer --hash
+.\.venv\Scripts\python.exe sourceDEMO/baseline_explorer/launch.py
 ```
 
-Options:
-```bash
-python scripts/run_inference_all.py --num-images 100             # Limit ảnh
-python scripts/run_inference_all.py --conf 0.3 --device cuda:0   # Config khác
+Địa chỉ **http://127.0.0.1:7862**. Local demo ảnh/video cần **A + B + C + D + E**:
+
+```powershell
+python sourceDEMO/tools/check_external_assets.py --profile local --hash
+.\.venv\Scripts\python.exe sourceDEMO/local_demo/server.py
 ```
 
-Kết quả: `outputs/predictions/{model_name}/`
+Địa chỉ **http://127.0.0.1:7861**. Với máy đã có dữ liệu/môi trường, nhấp start.bat trong thư mục ứng dụng tương ứng.
 
-### 4.3 So sánh metrics
+## Nghiên cứu và triển khai
 
-```bash
-# Nếu đã có predictions saved
-python scripts/compare_models.py
+Train cần GPU và dataset, nên chạy trên Kaggle theo cấu hình từng notebook. Chỉnh đường dẫn input/output theo môi trường. Nhãn YOLO chuẩn hóa gồm class 0–9 và bốn giá trị tâm/kích thước; không đưa CSV VisDrone gốc vào bộ đọc YOLO. Giữ các tập train/validation/test-dev 6.471/548/1.610 ảnh.
 
-# Hoặc chạy inference + benchmark cùng lúc
-python scripts/compare_models.py --benchmark --num-images 50
+`configs/visdrone.yaml` là mẫu dùng đường dẫn tương đối theo root repo. Chạy `python sourceDEMO/tools/prepare_dataset_config.py` để tạo `configs/visdrone.local.yaml` có đường dẫn tuyệt đối cho Ultralytics trên máy hiện tại. File local này không push và không ghi đè cấu hình Kaggle trong notebook.
 
-# Chỉ so sánh 2 models
-python scripts/compare_models.py --models YOLOv8m YOLOv11m
+Để triển khai Space, upload **nội dung sourceDEMO/huggingface_demo/** vào root Space, khôi phục gói A vào inputs và dùng requirements/YAML riêng của Space. Không upload cả repo nghiên cứu. Các công cụ sync/package trong sourceDEMO/tools không tự push hoặc deploy; sync có thể ghi đè UI/inputs khi chủ động chạy.
+
+## Kiểm tra trước khi push
+
+```powershell
+python sourceDEMO/tools/check_repository.py
+python sourceDEMO/tools/check_external_assets.py --profile all --hash
+git status --short
 ```
 
-Kết quả: `outputs/reports/comparison_report.csv` và `.md`
-
-### 4.4 Đánh giá trên test-dev set
-
-```bash
-# Đánh giá tất cả models trên test-dev
-python scripts/evaluate_test_dev.py
-
-# Đánh giá với benchmark speed
-python scripts/evaluate_test_dev.py --benchmark --num-images 50
-
-# Lưu predictions để dùng lại
-python scripts/evaluate_test_dev.py --save-predictions
-
-# Chỉ đánh giá 2 models
-python scripts/evaluate_test_dev.py --models YOLOv8m YOLOv11m
-```
-
-Kết quả: `outputs/reports/test_dev_report.csv`, `.md`, và `.json`
-
-### 4.5 Fine-tune models trên VisDrone
-
-```bash
-# Fine-tune YOLOv8m
-python scripts/fine_tune.py --model YOLOv8m
-
-# Fine-tune RT-DETR+ với custom settings
-python scripts/fine_tune.py --model RT-DETR+ --epochs 100 --batch 8 --device cuda:0
-
-# Fine-tune với image size lớn hơn
-python scripts/fine_tune.py --model YOLOv11m --imgsz 1280 --epochs 50
-
-# Resume training từ checkpoint
-python scripts/fine_tune.py --model YOLOv8m --resume
-```
-
-Kết quả: `outputs/finetuned/{model_name}/weights/best.pt`
-
----
-
-## 5. Định dạng annotation VisDrone
-
-```
-x, y, w, h, score, class, truncation, occlusion
-```
-
-| Field | Ý nghĩa |
-|-------|---------|
-| `x, y` | Tọa độ pixel góc trên bên trái |
-| `w, h` | Chiều rộng và chiều cao (pixel) |
-| `score` | `0` = ignored, `1` = object hợp lệ |
-| `class` | ID lớp (0-11) |
-
-### Các lớp đối tượng
-
-| ID | Tên lớp | Train Count |
-|----|---------|-------------|
-| 0 | ignored_regions | - |
-| 1 | pedestrian | 79,337 |
-| 2 | people | 27,059 |
-| 3 | bicycle | 10,480 |
-| 4 | car | 144,867 |
-| 5 | van | 24,956 |
-| 6 | truck | 12,875 |
-| 7 | tricycle | 4,812 |
-| 8 | awning-tricycle | 3,246 |
-| 9 | bus | 5,926 |
-| 10 | motor | 29,647 |
-| 11 | others | 0 |
-
----
-
-## 6. EDA (Exploratory Data Analysis)
-
-Xem file `eda_data.ipynb` để phân tích chi tiết:
-- Phân bố lớp (class imbalance)
-- Kích thước bounding box
-- Phân bố vị trí center
-- Thống kê kích thước ảnh
-
----
-
-## 7. Thư viện sử dụng
-
-- `ultralytics` - YOLO & RT-DETR inference
-- `opencv-python` - Xử lý ảnh
-- `matplotlib`, `seaborn` - Trực quan hóa
-- `pandas`, `numpy` - Xử lý dữ liệu
-- `tqdm` - Hiển thị tiến trình
-
----
-
-## 8. Kết quả EDA (Tóm tắt)
-
-1. **Class imbalance nghiêm trọng**: car ~42%, awning-tricycle ~1%
-2. **Object nhỏ**: Đặc trưng drone ở độ cao lớn
-3. **Dataset**: ~8,600 ảnh với ~450,000 annotations
-4. **Kích thước ảnh phổ biến**: 1360x765 hoặc 1920x1080 (16:9)
+Điền link Drive, kiểm tra quyền chia sẻ và xem danh sách staged trước khi commit. Các bộ kiểm thử cơ bản được hướng dẫn trong sourceDEMO/README.md. Chưa tự gán LICENSE cho mã tác giả; thư viện bên thứ ba và dữ liệu có điều kiện sử dụng riêng.

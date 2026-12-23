@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DroneVision · Baseline, SOEP, SAHI & Optuna</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/proposal.css"><link rel="stylesheet" href="/static/motivation.css?v=interactive-reasons-1"></head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">DV</span><span>DroneVision<small>KHÁM PHÁ KIẾN TRÚC</small></span></a>
+<div class="header-actions"><span class="pill">CPU · FP32</span><button id="detail-toggle" aria-pressed="false">Xem chi tiết</button><button id="fullscreen">Toàn màn hình</button><a class="quiet-link" href="http://127.0.0.1:7861" target="_blank" rel="noopener">Ứng dụng phát hiện ↗</a></div></header>
+<nav class="view-tabs" aria-label="Các phần trình bày"><button data-view="reason">Lý do chọn phương pháp</button><button class="active" data-view="baseline">Baseline · 10 bước</button><button data-view="soep">Kiến trúc SOEP A1</button><button data-view="sahi">SAHI + FI</button><button data-view="optuna">Lựa chọn bằng Optuna</button><button data-view="evidence">Bằng chứng thực nghiệm</button></nav>
+<section class="sourcebar" aria-label="Chọn dữ liệu"><div class="source-label">MỘT ẢNH · MỘT LUỒNG SUY LUẬN</div><div class="source-controls">
+<label>Ảnh mẫu<select id="sample" aria-label="Ảnh mẫu"></select></label>
+<label class="file-button">Tải ảnh của bạn<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="file-button" id="labels-wrap" hidden>Thêm nhãn YOLO .txt<input id="labels" type="file" accept=".txt"></label>
+<span id="source-name" class="filename"></span><button id="analyze" class="primary">Phân tích kiến trúc</button></div>
+<div id="progress-wrap" hidden><div class="progress-track"><div id="progress-bar"></div></div></div>
+<div id="status" role="status" aria-live="polite">Đang kết nối…</div><div id="error" role="alert" hidden></div></section>
+<main class="layout"><aside class="sidebar"><div class="side-heading">THEO DÒNG DỮ LIỆU</div><nav id="steps" aria-label="Các bước kiến trúc"></nav><div class="model-card"><strong>RT-DETR-L V1</strong><span>HGNetv2-L · VisDrone · 10 lớp</span><span>640 × 640 · 300 query · 6 tầng</span><small id="analysis-info">Chọn ảnh rồi bấm Phân tích.</small></div></aside>
+<section class="workspace"><div class="step-heading"><div><span id="eyebrow" class="eyebrow">BƯỚC 01</span><h1 id="title">Từ ảnh UAV đến dự đoán</h1><p id="subtitle"></p></div><div id="verified" class="verified" hidden>✓ Dữ liệu forward thật</div></div>
+<div id="controls" class="controls"></div><div id="visual" class="visual" aria-live="polite"></div><div id="detail-panel" class="detail-only"></div>
+<footer class="pager"><button id="previous">← Bước trước</button><span id="step-count">1 / 10</span><button id="next" class="primary">Bước tiếp →</button></footer></section>
+<aside class="explanation" id="explanation"></aside></main>
+<div id="toast" role="status" hidden></div><script src="/static/content.js"></script><script src="/static/motivation.js?v=interactive-reasons-1"></script><script src="/static/proposal.js?v=interactive-reasons-1"></script><script src="/static/app.js?v=interactive-reasons-1"></script></body></html>

@@ -1,0 +1,77 @@
+{
+  "checkpoint_sha256": "a8c9a4363128ce1ad5945de87f0b2c4ccd3afb488bc5a9c327d3de806ca07b2b",
+  "config": {
+    "name": "sahi_t512_o20_i40",
+    "mode": "sahi",
+    "tile_size": 512,
+    "overlap": 0.2,
+    "merge_iou": 0.4
+  },
+  "selected_on": "full_validation",
+  "n_validation_images": 548,
+  "validation_mAP50_95": 0.2975599649433551,
+  "smoke_test": false,
+  "optuna_study_name": "soep_a1_sahi_fi_7b356bff1987704e",
+  "subset_images": 100,
+  "shortlist": [
+    {
+      "name": "sahi_t512_o20_i40",
+      "mode": "sahi",
+      "tile_size": 512,
+      "overlap": 0.2,
+      "merge_iou": 0.4
+    },
+    {
+      "name": "sahi_t512_o25_i40",
+      "mode": "sahi",
+      "tile_size": 512,
+      "overlap": 0.25,
+      "merge_iou": 0.4
+    }
+  ],
+  "settings": {
+    "experiment": "SOEP_A1_SAHI_FI_Optuna",
+    "source_notebook": "a1-soep-10classe.ipynb",
+    "checkpoint": "/kaggle/input/datasets/nhihunhthyn1011/base-soep/best.pt",
+    "checkpoint_sha256": "a8c9a4363128ce1ad5945de87f0b2c4ccd3afb488bc5a9c327d3de806ca07b2b",
+    "dataset": "/kaggle/input/datasets/banuprasadb/visdrone-dataset/VisDrone_Dataset",
+    "ultralytics": "8.3.235",
+    "sahi": "0.11.36",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "python": "3.13.16",
+    "gpu": "Tesla T4",
+    "imgsz": 640,
+    "conf": 0.001,
+    "max_det": 300,
+    "precision": "FP32",
+    "tf32": false,
+    "seed": 42,
+    "smoke_test": false,
+    "sahi_postprocess": "NMS",
+    "sahi_match_metric": "IOU",
+    "sahi_class_agnostic": false,
+    "sahi_add_full_image": true,
+    "optuna": "4.6.0",
+    "search_space": {
+      "tile_size": [
+        512,
+        640,
+        800
+      ],
+      "overlap": [
+        0.15,
+        0.2,
+        0.25
+      ],
+      "merge_iou": [
+        0.4,
+        0.5,
+        0.6
+      ]
+    },
+    "n_trials": 8,
+    "search_images": 100,
+    "top_k": 2
+  }
+}

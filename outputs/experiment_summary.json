@@ -1,0 +1,410 @@
+{
+  "accuracy_split": "test-dev",
+  "speed_split": "validation",
+  "classes": [
+    "pedestrian",
+    "people",
+    "bicycle",
+    "car",
+    "van",
+    "truck",
+    "tricycle",
+    "awning-tricycle",
+    "bus",
+    "motor"
+  ],
+  "methods": [
+    {
+      "key": "full",
+      "name": "Baseline",
+      "metrics": {
+        "precision": 0.525373719817863,
+        "recall": 0.37883849102479417,
+        "mAP50": 0.358081496680673,
+        "mAP50_95": 0.20961991069759353,
+        "n_images": 1610,
+        "n_boxes": 75102
+      },
+      "per_class": [
+        {
+          "name": "pedestrian",
+          "precision": 0.52158,
+          "recall": 0.34342,
+          "ap50": 0.34993,
+          "ap50_95": 0.1451869575524539
+        },
+        {
+          "name": "people",
+          "precision": 0.54004,
+          "recall": 0.21738,
+          "ap50": 0.23978,
+          "ap50_95": 0.0884406970173361
+        },
+        {
+          "name": "bicycle",
+          "precision": 0.38588,
+          "recall": 0.15668,
+          "ap50": 0.13462,
+          "ap50_95": 0.05804182056661179
+        },
+        {
+          "name": "car",
+          "precision": 0.75226,
+          "recall": 0.76152,
+          "ap50": 0.76191,
+          "ap50_95": 0.48644534383262245
+        },
+        {
+          "name": "van",
+          "precision": 0.54797,
+          "recall": 0.36004,
+          "ap50": 0.34116,
+          "ap50_95": 0.24319876272011495
+        },
+        {
+          "name": "truck",
+          "precision": 0.48517,
+          "recall": 0.49191,
+          "ap50": 0.4337,
+          "ap50_95": 0.28739384634372184
+        },
+        {
+          "name": "tricycle",
+          "precision": 0.32347,
+          "recall": 0.31321,
+          "ap50": 0.21173,
+          "ap50_95": 0.11982007389772686
+        },
+        {
+          "name": "awning-tricycle",
+          "precision": 0.44751,
+          "recall": 0.18197,
+          "ap50": 0.16197,
+          "ap50_95": 0.09620645564462835
+        },
+        {
+          "name": "bus",
+          "precision": 0.72643,
+          "recall": 0.56224,
+          "ap50": 0.57533,
+          "ap50_95": 0.4178118997545961
+        },
+        {
+          "name": "motor",
+          "precision": 0.52342,
+          "recall": 0.4,
+          "ap50": 0.37068,
+          "ap50_95": 0.15365324964612306
+        }
+      ],
+      "speed": {
+        "latency_ms": 69.00233899500108,
+        "p50_ms": 69.2669550003302,
+        "p95_ms": 73.07381025007089,
+        "fps": 14.4922623575477,
+        "n_images": 200.0,
+        "warmup": 50.0,
+        "batch": 1.0,
+        "imgsz": 640.0
+      },
+      "gpu": "Tesla T4",
+      "precision": "FP32",
+      "accuracy_source": "outputs\\rt_detr_sahi_optuna\\results\\baseline_sahi_full_optuna\\full\\test\\full\\metrics.json",
+      "speed_source": "outputs\\rt_detr_sahi_optuna\\results\\baseline_sahi_full_optuna\\full\\inference_speed.csv"
+    },
+    {
+      "key": "sahi",
+      "name": "Baseline + SAHI + FI",
+      "metrics": {
+        "precision": 0.49630002511022964,
+        "recall": 0.46191862855966537,
+        "mAP50": 0.4164201137597486,
+        "mAP50_95": 0.24231324607356408,
+        "n_images": 1610,
+        "n_boxes": 75102
+      },
+      "per_class": [
+        {
+          "name": "pedestrian",
+          "precision": 0.61271,
+          "recall": 0.44364,
+          "ap50": 0.46769,
+          "ap50_95": 0.19948559752864264
+        },
+        {
+          "name": "people",
+          "precision": 0.55518,
+          "recall": 0.26694,
+          "ap50": 0.29975,
+          "ap50_95": 0.10932658826851353
+        },
+        {
+          "name": "bicycle",
+          "precision": 0.34736,
+          "recall": 0.24732,
+          "ap50": 0.18858,
+          "ap50_95": 0.0829081990591449
+        },
+        {
+          "name": "car",
+          "precision": 0.68717,
+          "recall": 0.84829,
+          "ap50": 0.80612,
+          "ap50_95": 0.5164751947168879
+        },
+        {
+          "name": "van",
+          "precision": 0.50152,
+          "recall": 0.4909,
+          "ap50": 0.43146,
+          "ap50_95": 0.3094119179734598
+        },
+        {
+          "name": "truck",
+          "precision": 0.4006,
+          "recall": 0.57089,
+          "ap50": 0.45155,
+          "ap50_95": 0.2972089261674121
+        },
+        {
+          "name": "tricycle",
+          "precision": 0.3305,
+          "recall": 0.36604,
+          "ap50": 0.25262,
+          "ap50_95": 0.14199277381977352
+        },
+        {
+          "name": "awning-tricycle",
+          "precision": 0.42977,
+          "recall": 0.2571,
+          "ap50": 0.20757,
+          "ap50_95": 0.1265585133401266
+        },
+        {
+          "name": "bus",
+          "precision": 0.56437,
+          "recall": 0.64048,
+          "ap50": 0.60803,
+          "ap50_95": 0.44183538583677484
+        },
+        {
+          "name": "motor",
+          "precision": 0.53381,
+          "recall": 0.4876,
+          "ap50": 0.45083,
+          "ap50_95": 0.19792936402490496
+        }
+      ],
+      "speed": {
+        "latency_ms": 998.8708197550385,
+        "p50_ms": 897.9699060000712,
+        "p95_ms": 2127.405460800037,
+        "fps": 1.0011304567343737,
+        "n_images": 200.0,
+        "warmup": 50.0,
+        "batch": 1.0,
+        "imgsz": 640.0
+      },
+      "gpu": "Tesla T4",
+      "precision": "FP32",
+      "accuracy_source": "outputs\\rt_detr_sahi_optuna\\results\\baseline_sahi_full_optuna\\full\\test\\sahi_t512_o15_i40\\metrics.json",
+      "speed_source": "outputs\\rt_detr_sahi_optuna\\results\\baseline_sahi_full_optuna\\full\\inference_speed.csv"
+    },
+    {
+      "key": "soep",
+      "name": "Baseline + SOEP A1",
+      "metrics": {
+        "precision": 0.5296232484204488,
+        "recall": 0.3858727301822561,
+        "mAP50": 0.36230930911910686,
+        "mAP50_95": 0.21132576552177137,
+        "n_images": 1610,
+        "n_boxes": 75102
+      },
+      "per_class": [
+        {
+          "name": "pedestrian",
+          "precision": 0.54671,
+          "recall": 0.34433,
+          "ap50": 0.35603,
+          "ap50_95": 0.14797754064647392
+        },
+        {
+          "name": "people",
+          "precision": 0.5356,
+          "recall": 0.22867,
+          "ap50": 0.24724,
+          "ap50_95": 0.0899268169811421
+        },
+        {
+          "name": "bicycle",
+          "precision": 0.3951,
+          "recall": 0.14849,
+          "ap50": 0.12625,
+          "ap50_95": 0.0547308292717492
+        },
+        {
+          "name": "car",
+          "precision": 0.75939,
+          "recall": 0.76163,
+          "ap50": 0.76506,
+          "ap50_95": 0.4883247717465835
+        },
+        {
+          "name": "van",
+          "precision": 0.54444,
+          "recall": 0.37325,
+          "ap50": 0.35126,
+          "ap50_95": 0.24805103040603962
+        },
+        {
+          "name": "truck",
+          "precision": 0.49578,
+          "recall": 0.49906,
+          "ap50": 0.43548,
+          "ap50_95": 0.2883845812192078
+        },
+        {
+          "name": "tricycle",
+          "precision": 0.32707,
+          "recall": 0.33381,
+          "ap50": 0.22388,
+          "ap50_95": 0.12731291836005026
+        },
+        {
+          "name": "awning-tricycle",
+          "precision": 0.45644,
+          "recall": 0.19866,
+          "ap50": 0.17384,
+          "ap50_95": 0.10091789370376311
+        },
+        {
+          "name": "bus",
+          "precision": 0.7248,
+          "recall": 0.5585,
+          "ap50": 0.57008,
+          "ap50_95": 0.413019196399895
+        },
+        {
+          "name": "motor",
+          "precision": 0.51091,
+          "recall": 0.41232,
+          "ap50": 0.37398,
+          "ap50_95": 0.15461207648280936
+        }
+      ],
+      "speed": {
+        "latency_ms": 69.80908470995928,
+        "p50_ms": 69.7284044999833,
+        "p95_ms": 73.11713340036475,
+        "fps": 14.32478314469772,
+        "n_images": 200.0,
+        "warmup": 50.0,
+        "batch": 1.0,
+        "imgsz": 640.0
+      },
+      "gpu": "Tesla T4",
+      "precision": "FP32",
+      "accuracy_source": "outputs\\rtdetr_soep_sahi_optuna\\results\\soep_a1_sahi_full_optuna\\full\\test\\full\\metrics.json",
+      "speed_source": "outputs\\rtdetr_soep_sahi_optuna\\results\\soep_a1_sahi_full_optuna\\full\\inference_speed.csv"
+    },
+    {
+      "key": "soep_sahi",
+      "name": "SOEP A1 + SAHI + FI",
+      "metrics": {
+        "precision": 0.504328422765608,
+        "recall": 0.4631880313968382,
+        "mAP50": 0.41985826848940366,
+        "mAP50_95": 0.24278453817725598,
+        "n_images": 1610,
+        "n_boxes": 75102
+      },
+      "per_class": [
+        {
+          "name": "pedestrian",
+          "precision": 0.64444,
+          "recall": 0.43992,
+          "ap50": 0.47475,
+          "ap50_95": 0.20008424735444796
+        },
+        {
+          "name": "people",
+          "precision": 0.56131,
+          "recall": 0.2627,
+          "ap50": 0.305,
+          "ap50_95": 0.11026232262289348
+        },
+        {
+          "name": "bicycle",
+          "precision": 0.36269,
+          "recall": 0.24194,
+          "ap50": 0.19037,
+          "ap50_95": 0.08724120146178582
+        },
+        {
+          "name": "car",
+          "precision": 0.69377,
+          "recall": 0.84519,
+          "ap50": 0.80424,
+          "ap50_95": 0.5163926361294957
+        },
+        {
+          "name": "van",
+          "precision": 0.49696,
+          "recall": 0.48726,
+          "ap50": 0.42573,
+          "ap50_95": 0.3026314479128373
+        },
+        {
+          "name": "truck",
+          "precision": 0.40419,
+          "recall": 0.56713,
+          "ap50": 0.45254,
+          "ap50_95": 0.2985391119216932
+        },
+        {
+          "name": "tricycle",
+          "precision": 0.3194,
+          "recall": 0.38302,
+          "ap50": 0.26369,
+          "ap50_95": 0.15149285793098202
+        },
+        {
+          "name": "awning-tricycle",
+          "precision": 0.44109,
+          "recall": 0.26087,
+          "ap50": 0.21265,
+          "ap50_95": 0.1290728207648183
+        },
+        {
+          "name": "bus",
+          "precision": 0.57962,
+          "recall": 0.63639,
+          "ap50": 0.60671,
+          "ap50_95": 0.4317065454359148
+        },
+        {
+          "name": "motor",
+          "precision": 0.53981,
+          "recall": 0.50744,
+          "ap50": 0.46291,
+          "ap50_95": 0.20042219023769053
+        }
+      ],
+      "speed": {
+        "latency_ms": 1093.3802198850026,
+        "p50_ms": 926.5120099998967,
+        "p95_ms": 2097.883642900115,
+        "fps": 0.9145949248150621,
+        "n_images": 200.0,
+        "warmup": 50.0,
+        "batch": 1.0,
+        "imgsz": 640.0
+      },
+      "gpu": "Tesla T4",
+      "precision": "FP32",
+      "accuracy_source": "outputs\\rtdetr_soep_sahi_optuna\\results\\soep_a1_sahi_full_optuna\\full\\test\\sahi_t512_o20_i40\\metrics.json",
+      "speed_source": "outputs\\rtdetr_soep_sahi_optuna\\results\\soep_a1_sahi_full_optuna\\full\\inference_speed.csv"
+    }
+  ]
+}

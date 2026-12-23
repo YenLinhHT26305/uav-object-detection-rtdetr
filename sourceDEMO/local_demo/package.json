@@ -1,0 +1,15 @@
+{
+  "name": "dronevision-ui-checks",
+  "private": true,
+  "description": "Optional frontend checks; not required for Python inference",
+  "scripts": {
+    "test": "node tests/metrics.test.cjs && node tests/ui_state.test.cjs",
+    "test:integration": "node tests/ui_integration.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}
