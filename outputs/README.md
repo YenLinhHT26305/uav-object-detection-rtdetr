@@ -4,11 +4,11 @@
 
 ## Tải tài nguyên
 
-Gói D đã có link tải dataset. Các ô `CHUA_DIEN_LINK_...` còn lại dành cho những gói chưa bổ sung. Clone repo chưa đủ chạy suy luận. Gói H là tùy chọn; có thể ghi rõ không phát hành.
+Gói A (inputs ứng dụng) và D (dataset) đã có link tải. Các ô `CHUA_DIEN_LINK_...` còn lại dành cho những gói chưa bổ sung. Clone repo chưa đủ chạy suy luận. Gói H là tùy chọn; có thể ghi rõ không phát hành.
 
 | Gói | Nội dung | Vị trí giải nén trong repo | Link Drive |
 |---|---|---|---|
-| A | Hai checkpoint, metadata/config, ảnh mẫu, nhãn và prediction của ứng dụng; không cần inputs/human cũ | `sourceDEMO/huggingface_demo/inputs/` | **CHUA_DIEN_LINK_A_INPUTS** |
+| A | Hai checkpoint baseline/SOEP, metadata/config, ảnh mẫu, nhãn và prediction của ứng dụng | Giải nén vào `sourceDEMO/huggingface_demo/` để có `inputs/` | [Tải dronevision_inputs.zip](https://drive.google.com/file/d/1alV-P4EIfeII9Yn2PBA1ADmxzo-DNh7L/view?usp=sharing) |
 | B | Hai study SAHI + FI đầy đủ: selected config, trials, validation, predictions, metrics, per_class, benchmark | Hai thư mục study bên dưới trong outputs | **CHUA_DIEN_LINK_B_SAHI_RESULTS** |
 | C | Kết quả train/ablation và trọng số gốc | `outputs/rt_detr_l/`, `rt_detr_soep/`, `ablation_1_classes/`, `ablation_10_classes/` | **CHUA_DIEN_LINK_C_TRAIN_ABLATION** |
 | D | VisDrone2019-DET: ảnh và nhãn YOLO của train, validation, test-dev | Giải nén ZIP vào `dataset/` để có `dataset/visdrone/` | [Tải visdrone.zip trên Google Drive](https://drive.google.com/file/d/1YludPrqTIoAGo3NEG6kI5FI1_F6VmtWy/view?usp=sharing) |
@@ -16,6 +16,8 @@ Gói D đã có link tải dataset. Các ô `CHUA_DIEN_LINK_...` còn lại dàn
 | F | Hình báo cáo, video, kịch bản, tài liệu bảo vệ đã chọn; không cần gửi lại báo cáo final có trong docs | Thư mục đọc riêng, ví dụ REPORT | **CHUA_DIEN_LINK_F_SUPPORT_MATERIALS** |
 | G | Notebook có output và notebook hỗ trợ xuất hình nếu cần | Thư mục riêng để đọc, không ghi đè notebook Git | **CHUA_DIEN_LINK_G_EXECUTED_NOTEBOOKS** |
 | H | EDA, gridsearch và artifacts còn lại | Giữ cấu trúc outputs | **CHUA_DIEN_LINK_H_OTHER_OUTPUTS** |
+
+Gói A đã chứa thư mục `inputs/`: giải nén vào `sourceDEMO/huggingface_demo/`, tránh lồng thành `inputs/inputs/`. Khi triển khai Space, đặt `inputs/` cùng cấp `app.py`. ZIP có 54 file, dung lượng 128.386.824 byte (122,44 MiB), SHA-256 `0f5f4f074ff9d4e2c480f7bf2f899f97c5f2aa3cd293cc8ffa827865e783f667`. Demo local và Explorer còn cần các gói bổ sung theo [hướng dẫn chạy](../sourceDEMO/README.md).
 
 Gói D đã chứa thư mục `visdrone/` bên trong ZIP, vì vậy giải nén vào `dataset/`, tránh lồng thành `dataset/visdrone/visdrone/`. Xem [hướng dẫn dataset và mã kiểm tra tệp](../dataset/README.md). Gói này không bao gồm test-challenge.
 

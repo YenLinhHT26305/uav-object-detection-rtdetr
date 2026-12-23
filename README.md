@@ -68,9 +68,9 @@ Tham số SAHI được chọn riêng cho mỗi checkpoint: tile **512**, overla
 
 Giữ nguyên phân chia **VisDrone2019-DET**: **6.471 train / 548 validation / 1.610 test-dev**, với 10 lớp. Train dùng cập nhật trọng số; validation chọn checkpoint và tham số; test-dev dùng đánh giá độ chính xác cuối.
 
-**[Tải dataset trên Google Drive](https://drive.google.com/file/d/1YludPrqTIoAGo3NEG6kI5FI1_F6VmtWy/view?usp=sharing)** · [Hướng dẫn giải nén](dataset/README.md) · [Checkpoint và tài nguyên khác](outputs/README.md)
+**[Tải dataset](https://drive.google.com/file/d/1YludPrqTIoAGo3NEG6kI5FI1_F6VmtWy/view?usp=sharing)** · **[Tải inputs và checkpoint ứng dụng](https://drive.google.com/file/d/1alV-P4EIfeII9Yn2PBA1ADmxzo-DNh7L/view?usp=sharing)** · [Hướng dẫn tài nguyên](outputs/README.md)
 
-Dataset và trọng số được tải riêng. Repo chứa mã nguồn, cấu hình, notebook không nhúng output, kết quả tổng hợp và báo cáo final. Một số gói checkpoint/artifacts chưa có link tải; xem trạng thái trong trang tài nguyên.
+Dataset và trọng số được tải riêng. Repo chứa mã nguồn, cấu hình, notebook không nhúng output, kết quả tổng hợp và báo cáo final. Gói inputs đã gồm hai checkpoint ứng dụng; các gói kết quả nghiên cứu bổ sung chưa có đầy đủ link tải, xem trạng thái trong trang tài nguyên.
 
 ## Chạy trên máy cá nhân
 
